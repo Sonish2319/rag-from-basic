@@ -4,14 +4,6 @@
 
 This guide introduces the core ideas behind large language models (LLMs), how inference works, why models have limitations, and how supplying external context can make answers more useful.
 
-## What you will learn
-
-- The difference between **training** and **inference**
-- How text becomes tokens and numerical representations
-- What happens inside a transformer at a high level
-- How a model generates a response one token at a time
-- What context windows and generation settings mean
-- How retrieval-augmented generation (RAG) differs from fine-tuning
 
 ## 1. Training and inference
 
