@@ -2,13 +2,6 @@
 
 > **Big idea:** RAG supplies selected external information at answer time, fine-tuning adapts model behavior through training, and a long context window lets a model process more input in one request. These approaches solve different problems and can be combined.
 
-## Learning goals
-
-After this lesson, you should be able to:
-
-- Explain how RAG, fine-tuning, and long-context prompting differ.
-- Choose an approach based on the information and behavior an application needs.
-- Describe what LoRA, QLoRA, and quantization do.
 
 ## 1. The problem: giving an LLM additional information
 
