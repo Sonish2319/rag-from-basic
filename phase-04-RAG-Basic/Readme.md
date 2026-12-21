@@ -102,3 +102,146 @@ It is easy to learn.
 cleaned = re.sub(r"\n{3,}", "\n\n", text)
 print(cleaned)
 
+
+# Chunking
+
+Why do we need chunking?
+Imagine we have a document containing 10,000 words about Python.
+
+A user asks:
+What is Python commonly used for?
+
+We don't necessarily want to retrieve the entire 10,000-word document.
+
+Instead, we want to retrieve a smaller section containing relevant information.
+
+Ex::
+
+![alt text](image-1.png)
+
+Instead of embedding one huge document, we embed multiple smaller chunks.
+
+This allows the retriever to find more specific information.
+
+The chunking formula
+For fixed-size character chunking:
+
+Step = Chunk Size - Overlap
+
+Ex::
+
+- Chunk size = 1000 characters
+- Overlap = 200 characters
+- Step = 800 characters
+The next chunk begins 800 characters after the previous chunk's starting position.
+
+
+
+# Embedding Generation
+
+Now comes one of the most important stages of RAG: converting text into numerical vectors called embeddings.
+
+An embedding model converts pieces of text into numerical representations that capture semantic information.
+
+![alt text](image-2.png)
+
+# What is an embedding model?
+An embedding model is a neural network trained to transform text into numerical vectors.
+
+For our project, we'll use all-MiniLM-L6-v2.
+
+all-MiniLM-L6-v2
+
+A lightweight sentence embedding model.
+- Produces 384-dimensional embeddings.
+- Suitable for semantic similarity tasks.
+- Can run locally on your computer.
+
+# Embedding Process
+
+                Input text
+                |
+                v
+                Tokenizer
+                |
+                v
+                Token IDs
+                |
+                v
+                Transformer model
+                |
+                v
+                Token representations
+                |
+                v
+                Pooling
+                |
+                v
+                Sentence embedding
+                |
+                v
+                384-dimensional vector
+
+# Vector Storage
+
+we'll build our own basic vector store using:
+- Python
+- NumPy
+- JSON
+- Sentence Transformers (our existing embedding engine)
+
+Our implementation will have two main operations.
+
+When indexing documents:
+
+Document chunks
+      |
+      v
+Embedding Engine
+      |
+      v
+Generated vectors
+      |
+      v
+Vector Store
+      |
+      v
+Save to JSON
+
+
+B. Load records
+
+When restarting the application:
+
+JSON storage
+      |
+      v
+Load records
+      |
+      v
+Vector Store in memory
+      |
+      v
+Ready for retrieval
+
+This is called persistence.
+
+Persistence means that data survives application restarts.
+
+We'll use a JSON file:
+
+A simplified record will look like this:
+
+{
+    "id": "python.txt_chunk_0",
+    "content": "Python is a programming language.",
+    "metadata": {
+        "source": "python.txt",
+        "chunk_index": 0
+    },
+    "embedding": [
+        0.021,
+        -0.043,
+        0.018
+    ]
+}

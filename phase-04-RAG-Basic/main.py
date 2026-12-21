@@ -1,43 +1,106 @@
+
 from src.document_loader import load_documents
 from src.text_processor import clean_text
+from src.chunker import chunk_documents
+from src.embedding_engine import EmbeddingEngine
+from src.vector_store import VectorStore
+
 
 def main():
 
+    # ----------------------------------
+    # 1. Load documents
+    # ----------------------------------
+
     documents = load_documents("documents")
 
-    print(f"\nTotal documents loaded: {len(documents)}")
+    print(f"\nDocuments loaded: {len(documents)}")
 
-    proceessed_documents = []
+    # ----------------------------------
+    # 2. Clean documents
+    # ----------------------------------
+
+    processed_documents = []
 
     for document in documents:
 
-        cleaned_content = clean_text(document["content"])
+        cleaned_content = clean_text(
+            document["content"]
+        )
 
-        # preserve the original metadata
-
-        proceessed_document = {
-            "content":cleaned_content,
+        processed_documents.append({
+            "content": cleaned_content,
             "metadata": document["metadata"]
-        }
+        })
 
-        proceessed_documents.append(proceessed_document)
+    # ----------------------------------
+    # 3. Generate chunks
+    # ----------------------------------
 
-    print(
-        f"Total documents processed: "
-        f"{len(proceessed_documents)}"
+    chunks = chunk_documents(
+        processed_documents,
+        chunk_size=200,
+        overlap=40
     )
 
-    for index, document in enumerate(proceessed_documents, start=1):
-         
-        print(f"\n--- Document {index} ---")
+    print(f"Total chunks: {len(chunks)}")
 
-        print("Source: ", document["metadata"]["source"])
+    # ----------------------------------
+    # 4. Generate embeddings
+    # ----------------------------------
 
-        print("Content: ")
+    embedding_engine = EmbeddingEngine()
 
-        print(document["content"])
+    chunk_texts = [
+        chunk["content"]
+        for chunk in chunks
+    ]
+
+    embeddings = embedding_engine.generate_embeddings(
+        chunk_texts
+    )
+
+    # ----------------------------------
+    # 5. Associate chunks and vectors
+    # ----------------------------------
+
+    embedded_chunks = []
+
+    for chunk, embedding in zip(chunks, embeddings):
+
+        embedded_chunks.append({
+            "id": chunk["id"],
+            "content": chunk["content"],
+            "metadata": chunk["metadata"],
+            "embedding": embedding.tolist()
+        })
+
+    # ----------------------------------
+    # 6. Initialize vector store
+    # ----------------------------------
+
+    vector_store = VectorStore(
+        dimension=embedding_engine.dimension,
+        model_name=embedding_engine.model_name
+    )
+
+    # ----------------------------------
+    # 7. Add embedded chunks
+    # ----------------------------------
+
+    vector_store.add(embedded_chunks)
+
+    print(
+        "\nTotal records in vector store:",
+        vector_store.count()
+    )
+
+    # ----------------------------------
+    # 8. Save vector store
+    # ----------------------------------
+
+    vector_store.save()
+
 
 if __name__ == "__main__":
     main()
-
-    
