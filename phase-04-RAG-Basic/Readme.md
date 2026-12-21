@@ -245,3 +245,42 @@ A simplified record will look like this:
         0.018
     ]
 }
+
+
+# Similarity Search Engine
+
+How do we find the most relevant document chunks when a user asks a question?
+
+1. Understand the problem
+
+Imagine our vector store contains these chunks:
+
+ID	Content
+C1	Python is a programming language.
+C2	Machine learning allows computers to learn from data.
+C3	RAG combines retrieval with language generation.
+C4	Python is widely used in artificial intelligence.
+
+A user asks:
+Which programming language is commonly used for AI?
+
+Our system must identify that C1 and C4 are more relevant than C2 and C3.
+
+However, we don't want to search only for exact keyword matches.
+
+We want to compare the semantic meaning of the question with the semantic meaning of each stored chunk.
+
+This is where vector similarity comes in.
+
+
+# Understand the similarity search workflow
+
+![alt text](image-3.png)
+
+There are five major operations:
+1. Convert the user question into an embedding.
+2. Load stored embeddings.
+3. Calculate similarity.
+4. Rank chunks.
+5. Return the Top-K results.
+
