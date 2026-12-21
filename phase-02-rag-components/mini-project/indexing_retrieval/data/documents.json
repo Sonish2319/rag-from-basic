@@ -1,0 +1,74 @@
+[
+    {
+        "content": "Annual Leave",
+        "metadata": {
+            "source": "knowledge.txt",
+            "chunk_id": 0
+        },
+        "id": 0
+    },
+    {
+        "content": "Employees receive 24 days of annual leave per year.",
+        "metadata": {
+            "source": "knowledge.txt",
+            "chunk_id": 1
+        },
+        "id": 1
+    },
+    {
+        "content": "Unused annual leave can be carried forward up to 5 days.",
+        "metadata": {
+            "source": "knowledge.txt",
+            "chunk_id": 2
+        },
+        "id": 2
+    },
+    {
+        "content": "Sick Leave",
+        "metadata": {
+            "source": "knowledge.txt",
+            "chunk_id": 3
+        },
+        "id": 3
+    },
+    {
+        "content": "Employees receive 15 days of sick leave per year.",
+        "metadata": {
+            "source": "knowledge.txt",
+            "chunk_id": 4
+        },
+        "id": 4
+    },
+    {
+        "content": "Password Recovery",
+        "metadata": {
+            "source": "knowledge.txt",
+            "chunk_id": 5
+        },
+        "id": 5
+    },
+    {
+        "content": "Employees can reset their account password through the account settings page.",
+        "metadata": {
+            "source": "knowledge.txt",
+            "chunk_id": 6
+        },
+        "id": 6
+    },
+    {
+        "content": "Database Policy",
+        "metadata": {
+            "source": "knowledge.txt",
+            "chunk_id": 7
+        },
+        "id": 7
+    },
+    {
+        "content": "The company uses PostgreSQL for its primary relational database.",
+        "metadata": {
+            "source": "knowledge.txt",
+            "chunk_id": 8
+        },
+        "id": 8
+    }
+]

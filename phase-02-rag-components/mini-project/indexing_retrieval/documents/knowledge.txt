@@ -1,0 +1,17 @@
+Annual Leave
+
+Employees receive 24 days of annual leave per year.
+
+Unused annual leave can be carried forward up to 5 days.
+
+Sick Leave
+
+Employees receive 15 days of sick leave per year.
+
+Password Recovery
+
+Employees can reset their account password through the account settings page.
+
+Database Policy
+
+The company uses PostgreSQL for its primary relational database.
