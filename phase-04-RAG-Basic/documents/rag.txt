@@ -1,0 +1,18 @@
+Retrieval-Augmented Generation, commonly known as RAG,
+is an architecture that combines information retrieval
+with large language models.
+
+
+
+A RAG system retrieves relevant information from an
+external knowledge source and provides that information
+as context to an LLM.
+
+
+
+
+
+
+This helps language models generate answers grounded
+in external documents rather than relying only on
+their internal learned knowledge.

@@ -1,0 +1,11 @@
+                Python is a high-level, general-purpose programming language.
+It is widely used in web development, automation, data science,
+artificial intelligence, and machine learning.
+
+
+
+
+
+Python emphasizes code readability and uses indentation
+to define code blocks. It supports object-oriented,
+functional, and procedural programming.                     

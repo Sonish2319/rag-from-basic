@@ -1,0 +1,12 @@
+        Machine learning is a branch of artificial intelligence
+that allows computers to learn patterns from data.
+
+
+
+
+    Machine learning algorithms use training data to build
+models that can make predictions or decisions without
+being explicitly programmed for every situation.         
+
+Common types include supervised learning,
+unsupervised learning, and reinforcement learning.
