@@ -169,3 +169,17 @@ Even though we provide retrieved context, an LLM can still:
 - Combine unrelated information incorrectly.
 
 Our prompt instructs Qwen to answer using the provided context and admit when information is insufficient. This helps, but does not guarantee factual accuracy.
+
+# Understand the complete project architecture
+
+We now have two separate entry points.
+
+![alt text](image-15.png)
+![alt text](image-16.png)
+
+This separation is important.
+
+You shouldn't need to re-embed all your documents every time someone asks a question.
+
+The indexing pipeline updates the knowledge base. The query pipeline uses the existing knowledge base.
+
