@@ -354,3 +354,75 @@ collection.upsert(
 
 Important: upsert() updates the fields supplied for the matching ID. If we want to replace the complete record consistently, we'll provide all its fields.
 
+
+# Querying and Similarity Search
+
+How do we retrieve relevant information from our stored documents when a user asks a question?
+
+What is similarity search?
+Similarity search finds records whose embeddings are closest to a query embedding.
+
+Imagine our knowledge base contains these documents:
+
+ID	                            Document
+python_chunk_000	            Python is a high-level programming language.
+python_chunk_001	            Python supports object-oriented programming.
+machine_learning_chunk_000	    Machine learning is a branch of AI.
+rag_chunk_000	                RAG combines retrieval with generation.
+
+Now a user asks:
+How can computers learn from data?
+
+Our system doesn't simply look for the exact words in the documents.
+
+Instead, it:
+1. Converts the user's question into an embedding.
+2. Compares that embedding with stored document embeddings.
+3. Finds the most similar vectors.
+4. Returns the corresponding document chunks.
+
+This is called semantic search.
+
+2. The complete retrieval flow
+
+![alt text](image-6.png)
+
+Notice that the query goes through the same embedding model used for the stored documents.
+This is essential. Both must be represented in the same embedding space.
+
+3. ChromaDB query() method
+ChromaDB provides the collection.query() method for similarity search.
+
+Ex::
+results = collection.query(
+    query_embeddings=[query_embedding],
+    n_results=3
+)
+
+Let's understand the parameters.
+
+Parameter	                Purpose
+query_embeddings	        Vector representation of the query
+n_results	                Number of nearest records to return
+where	                    Filter by metadata
+where_document	            Filter by document content
+include	                    Select returned fields
+
+What is Top-K?
+Top-K means retrieving the K most relevant results.
+
+For example:
+n_results=3
+
+means ChromaDB returns the three nearest matching records.
+
+
+Important distinction — get() vs query()
+
+Feature	                    get()	                        query()
+Purpose	                    Retrieve existing records	    Similarity search
+Search by ID	            Yes	                            No
+Vector similarity	        No	                            Yes
+Metadata filtering	        Yes	                            Yes
+Document content filtering	Yes, using where_document	    Yes, using where_document
+Returns distances	        No                          	Yes
